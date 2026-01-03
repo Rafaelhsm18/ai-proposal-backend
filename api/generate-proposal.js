@@ -20,7 +20,7 @@ export default async function handler(req, res) {
     }
 
     const { prompt, model } = req.body;
-    const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
+    const OPENAI_API_KEY = process.env.OPENAI_API_KEY || process.env.OPENAI_API_KEY_SECRET; // Por si acaso
 
     try {
         const response = await fetch('https://api.openai.com/v1/chat/completions', {
